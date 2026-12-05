@@ -5,7 +5,7 @@ import '@testing-library/jest-dom'
 import { render } from '@testing-library/react'
 
 describe('Redirect component', () => {
-  const mockLocationReplace = jest.fn()
+  const mockNavigate = jest.fn()
   const testId = '1PMbL4GwiNlkN-aqjuun3ytOMTelFL-3w'
 
   beforeAll(() => {
@@ -13,9 +13,9 @@ describe('Redirect component', () => {
   })
 
   it('should redirect to drive file URL', () => {
-    render(<Redirect id={testId} navigate={mockLocationReplace} type={DriveFileRedirect} />)
+    render(<Redirect id={testId} navigate={mockNavigate} type={DriveFileRedirect} />)
 
-    expect(mockLocationReplace).toHaveBeenCalledWith(`https://drive.google.com/file/d/${testId}/view?usp=sharing`)
+    expect(mockNavigate).toHaveBeenCalledWith(`https://drive.google.com/file/d/${testId}/view?usp=sharing`)
   })
 
   it('renders RedirectHead with correct meta tag', () => {
@@ -29,7 +29,7 @@ describe('Redirect component', () => {
     const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
 
     expect(() => {
-      render(<Redirect id={testId} navigate={mockLocationReplace} type={'unsupported' as any} />)
+      render(<Redirect id={testId} navigate={mockNavigate} type={'unsupported' as any} />)
     }).toThrow('Unsupported redirect type: unsupported')
 
     consoleSpy.mockRestore()

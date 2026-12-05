@@ -43,7 +43,7 @@ export const addFormSubmitValidations = (formSubmit: FormSubmitLibrary): void =>
     })
     .addValidation(document.getElementById('date-weird')!, (value: string, el: HTMLInputElement): string => {
       // Weird date format
-      // If the date is in out expected format, leave it alone
+      // If the date is in our expected format, leave it alone
       if (!formSubmit.validation.isDate(value, 'd, m yyyy')) {
         // Date was not in a valid format. Try to put it in a valid format.
         const formattedStr = formSubmit.validation.formatDate(value, 'd, m yyyy')
