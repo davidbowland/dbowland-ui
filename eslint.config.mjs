@@ -39,7 +39,9 @@ export default defineConfig(
   tseslint.configs.recommended,
   // eslint-plugin-react 7.37.5 still calls context APIs that ESLint 10 removed
   // (e.g. context.getFilename during `version: 'detect'`); fixupPluginRules
-  // shims them until the plugin ships ESLint 10 support.
+  // shims them until the plugin ships ESLint 10 support
+  // (jsx-eslint/eslint-plugin-react#3977). Drop this and the package.json
+  // eslint-plugin-react override once it does.
   { ...react.configs.flat.recommended, plugins: { react: fixupPluginRules(react) } },
 
   // Language options + fleet rule intent (from food-ui / pick-a-time-ui).
