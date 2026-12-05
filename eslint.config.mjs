@@ -72,7 +72,7 @@ export default tseslint.config(
 
   // Node scripts / config files may use CommonJS require().
   {
-    files: ['scripts/**/*.{js,mjs,cjs,ts}', '*.config.{js,mjs,cjs,ts}', 'next.config.*'],
+    files: ['scripts/**/*.{js,mjs,cjs,ts,mts}', '*.config.{js,mjs,cjs,ts}', 'next.config.*'],
     languageOptions: { globals: { ...globals.node } },
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },

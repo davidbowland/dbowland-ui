@@ -4,7 +4,7 @@ import http from 'http'
 import path from 'path'
 import puppeteer from 'puppeteer'
 
-const outDir = path.join(__dirname, '..', 'out')
+const outDir = path.join(import.meta.dirname, '..', 'out')
 const PORT = 3099
 
 const MIME_TYPES: Record<string, string> = {
