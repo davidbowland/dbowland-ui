@@ -165,7 +165,7 @@ const config: Config = {
   // testResultsProcessor: undefined,
 
   // This option allows use of a custom test runner
-  // testRunner: "jest-runner",
+  // testRunner: "jest-circus/runner",
 
   // A map from regular expressions to paths to transformers
   // transform: handled by next/jest's createJestConfig

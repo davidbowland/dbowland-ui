@@ -16,8 +16,11 @@ jest.mock('next/script', () => ({
 }))
 
 describe('form-submit example', () => {
+  const formSubmit = { addValidation: jest.fn() } as unknown as FormSubmitLibrary
+
   beforeAll(() => {
     jest.mocked(FormSubmitExample).mockReturnValue(<></>)
+    window.formSubmit = formSubmit
   })
 
   it('should render FormSubmitExample', () => {
@@ -31,9 +34,6 @@ describe('form-submit example', () => {
   })
 
   it('adds the form-submit validations once the library is ready', () => {
-    const formSubmit = { addValidation: jest.fn() } as unknown as FormSubmitLibrary
-    window.formSubmit = formSubmit
-
     render(<FormSubmit />)
     expect(addFormSubmitValidations).toHaveBeenCalledWith(formSubmit)
   })

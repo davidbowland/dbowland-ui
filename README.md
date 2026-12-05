@@ -6,7 +6,7 @@ Next.js implementation of dbowland.com.
 
 ### Prerequisites
 
-1. [Node](https://nodejs.org/en/)
+1. [Node](https://nodejs.org/en/) 26 (`nvm use` picks it up from `.nvmrc`)
 1. [NPM](https://www.npmjs.com/)
 
 ### Local Development
