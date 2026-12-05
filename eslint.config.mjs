@@ -1,15 +1,17 @@
 // Fleet ESLint flat config — UI (React / CRA / Next-style TypeScript) flavor.
-// ESLint 9 + typescript-eslint 8 + eslint-plugin-react. Translated from the
+// ESLint 10 + typescript-eslint 8 + eslint-plugin-react. Translated from the
 // fleet's .eslintrc.json (food-ui / pick-a-time-ui) preserving original intent.
+import { fixupPluginRules } from '@eslint/compat'
 import js from '@eslint/js'
 import prettier from 'eslint-config-prettier'
 import jest from 'eslint-plugin-jest'
 import react from 'eslint-plugin-react'
+import { defineConfig } from 'eslint/config'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
-export default tseslint.config(
-  // CRITICAL: ESLint 9 flat config does NOT implicitly skip dot-directories.
+export default defineConfig(
+  // CRITICAL: ESLint flat config does NOT implicitly skip dot-directories.
   // `.next/` and `.swc/` build caches exist locally after a build/dev run and
   // MUST stay ignored, or `eslint .` floods with thousands of errors.
   {
@@ -34,8 +36,11 @@ export default tseslint.config(
 
   // Base recommended sets.
   js.configs.recommended,
-  ...tseslint.configs.recommended,
-  react.configs.flat.recommended,
+  tseslint.configs.recommended,
+  // eslint-plugin-react 7.37.5 still calls context APIs that ESLint 10 removed
+  // (e.g. context.getFilename during `version: 'detect'`); fixupPluginRules
+  // shims them until the plugin ships ESLint 10 support.
+  { ...react.configs.flat.recommended, plugins: { react: fixupPluginRules(react) } },
 
   // Language options + fleet rule intent (from food-ui / pick-a-time-ui).
   {
