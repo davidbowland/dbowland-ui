@@ -3,7 +3,13 @@ import Head from 'next/head'
 import Script from 'next/script'
 import React, { useEffect } from 'react'
 
-import FormSubmitExample from '@components/form-submit'
+import FormSubmitExample, { addFormSubmitValidations, FormSubmitLibrary } from '@components/form-submit'
+
+declare global {
+  interface Window {
+    formSubmit: FormSubmitLibrary
+  }
+}
 
 const FormSubmit = (): JSX.Element => {
   useEffect(() => {
@@ -22,7 +28,11 @@ const FormSubmit = (): JSX.Element => {
         <title>form-submit example page | github.com/davidbowland/form-submit</title>
         <meta content="noindex, nofollow" name="robots" />
       </Head>
-      <Script src="/form-submit.js" strategy="afterInteractive" />
+      <Script
+        onReady={() => addFormSubmitValidations(window.formSubmit)}
+        src="/form-submit.js"
+        strategy="afterInteractive"
+      />
       <main style={{ fontFamily: 'Fira Code' }} suppressHydrationWarning>
         <FormSubmitExample />
       </main>
