@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
 import { ShieldCheck } from 'lucide-react'
-import Link from 'next/link'
 import React, { useEffect, useState } from 'react'
 
 import {
@@ -81,16 +80,12 @@ const TitleBar = (): JSX.Element => {
         <HamburgerButton aria-label="Open menu" onPress={() => setIsMenuOpen(true)}>
           <HamburgerIcon isOpen={isMenuOpen} />
         </HamburgerButton>
-        <Link href="/" legacyBehavior>
-          <BrandLink href="/">dbowland.com</BrandLink>
-        </Link>
+        <BrandLink href="/">dbowland.com</BrandLink>
       </MobileHeader>
 
       {/* Desktop: brand */}
       <DesktopBrand>
-        <Link href="/" legacyBehavior>
-          <DesktopBrandLink href="/">dbowland.com</DesktopBrandLink>
-        </Link>
+        <DesktopBrandLink href="/">dbowland.com</DesktopBrandLink>
       </DesktopBrand>
 
       {/* Desktop: nav items */}

@@ -25,18 +25,12 @@ export const DesktopBrand = ({
   </div>
 )
 
-export const DesktopBrandLink = React.forwardRef<HTMLAnchorElement, React.AnchorHTMLAttributes<HTMLAnchorElement>>(
-  ({ children, className, ...props }, ref) => (
-    <a
-      {...props}
-      className={`font-display italic text-[18px] text-[var(--ink)] no-underline hover:text-[var(--accent)] transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${className ?? ''}`}
-      ref={ref}
-    >
-      {children}
-    </a>
-  ),
+export const DesktopBrandLink = ({ className, ...props }: React.ComponentProps<typeof Link>): React.JSX.Element => (
+  <Link
+    {...props}
+    className={`font-display italic text-[18px] text-[var(--ink)] no-underline hover:text-[var(--accent)] transition-colors duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${className ?? ''}`}
+  />
 )
-DesktopBrandLink.displayName = 'DesktopBrandLink'
 
 export const DesktopNav = ({ children, className, ...props }: React.HTMLAttributes<HTMLElement>): React.JSX.Element => (
   <nav {...props} className={`hidden sm:flex items-center gap-7 ${className ?? ''}`}>
@@ -75,18 +69,9 @@ export const MobileHeader = ({
   </div>
 )
 
-export const BrandLink = React.forwardRef<HTMLAnchorElement, React.AnchorHTMLAttributes<HTMLAnchorElement>>(
-  ({ children, className, ...props }, ref) => (
-    <a
-      {...props}
-      className={`font-display italic text-[18px] text-[var(--ink)] no-underline ${className ?? ''}`}
-      ref={ref}
-    >
-      {children}
-    </a>
-  ),
+export const BrandLink = ({ className, ...props }: React.ComponentProps<typeof Link>): React.JSX.Element => (
+  <Link {...props} className={`font-display italic text-[18px] text-[var(--ink)] no-underline ${className ?? ''}`} />
 )
-BrandLink.displayName = 'BrandLink'
 
 export const HamburgerButton = ({
   children,
