@@ -87,7 +87,7 @@ export default tseslint.config(
       '**/__mocks__/**/*.{ts,tsx}',
     ],
     ...jest.configs['flat/recommended'],
-    settings: { jest: { version: 29 } },
+    settings: { jest: { version: 30 } },
     rules: {
       ...jest.configs['flat/recommended'].rules,
       'jest/no-mocks-import': 'off',

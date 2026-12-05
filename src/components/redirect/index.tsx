@@ -6,7 +6,10 @@ export type RedirectType = typeof DriveFileRedirect
 export interface RedirectProps {
   type: RedirectType
   id: string
+  navigate?: (url: string) => void
 }
+
+const replaceLocation = (url: string): void => window.location.replace(url)
 
 const buildRedirectUrl = (type: RedirectType, id: string): string => {
   switch (type) {
@@ -17,11 +20,11 @@ const buildRedirectUrl = (type: RedirectType, id: string): string => {
   }
 }
 
-const Redirect = ({ type, id }: RedirectProps): JSX.Element => {
+const Redirect = ({ type, id, navigate = replaceLocation }: RedirectProps): JSX.Element => {
   useEffect(() => {
     const url = buildRedirectUrl(type, id)
-    window.location.replace(url)
-  }, [type, id])
+    navigate(url)
+  }, [type, id, navigate])
 
   return <></>
 }

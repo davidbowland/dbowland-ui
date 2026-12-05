@@ -10,14 +10,10 @@ describe('Redirect component', () => {
 
   beforeAll(() => {
     window.HTMLElement.prototype.scrollIntoView = jest.fn()
-    Object.defineProperty(window, 'location', {
-      configurable: true,
-      value: { replace: mockLocationReplace },
-    })
   })
 
   it('should redirect to drive file URL', () => {
-    render(<Redirect id={testId} type={DriveFileRedirect} />)
+    render(<Redirect id={testId} navigate={mockLocationReplace} type={DriveFileRedirect} />)
 
     expect(mockLocationReplace).toHaveBeenCalledWith(`https://drive.google.com/file/d/${testId}/view?usp=sharing`)
   })
@@ -33,7 +29,7 @@ describe('Redirect component', () => {
     const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
 
     expect(() => {
-      render(<Redirect id={testId} type={'unsupported' as any} />)
+      render(<Redirect id={testId} navigate={mockLocationReplace} type={'unsupported' as any} />)
     }).toThrow('Unsupported redirect type: unsupported')
 
     consoleSpy.mockRestore()
