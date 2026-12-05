@@ -31,10 +31,10 @@ jobs:
     steps:
       - name: Checkout latest code
         uses: actions/checkout@v7
-      - name: Install Node 24
+      - name: Install Node 26
         uses: actions/setup-node@v7
         with:
-          node-version: 24.x
+          node-version: 26.x
 
       - name: Install and audit packages
         run: npm ci && npm audit --audit-level=critical
@@ -52,10 +52,10 @@ jobs:
       - name: Checkout latest code
         uses: actions/checkout@v7
 
-      - name: Install Node 24
+      - name: Install Node 26
         uses: actions/setup-node@v7
         with:
-          node-version: 24.x
+          node-version: 26.x
       - name: Build Next.js site
         run: npm run build
         env:
@@ -101,10 +101,10 @@ jobs:
       - name: Checkout latest code
         uses: actions/checkout@v7
 
-      - name: Install Node 24
+      - name: Install Node 26
         uses: actions/setup-node@v7
         with:
-          node-version: 24.x
+          node-version: 26.x
       - name: Build Next.js site
         run: npm run build
         env:
@@ -150,10 +150,10 @@ jobs:
       - name: Checkout latest code
         uses: actions/checkout@v7
 
-      - name: Install Node 24
+      - name: Install Node 26
         uses: actions/setup-node@v7
         with:
-          node-version: 24.x
+          node-version: 26.x
       - name: Build Next.js site
         run: npm run build
         env:
@@ -197,10 +197,10 @@ jobs:
     steps:
       - name: Checkout latest code
         uses: actions/checkout@v7
-      - name: Install Node 24
+      - name: Install Node 26
         uses: actions/setup-node@v7
         with:
-          node-version: 24.x
+          node-version: 26.x
 
       - name: Set git name and email
         env:

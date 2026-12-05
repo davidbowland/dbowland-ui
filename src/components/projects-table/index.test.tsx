@@ -13,10 +13,6 @@ jest.mock('next-export-optimize-images/image', () => ({
 describe('ProjectsTable component', () => {
   beforeAll(() => {
     window.HTMLElement.prototype.scrollIntoView = jest.fn()
-    Object.defineProperty(window, 'location', {
-      configurable: true,
-      value: { hostname: '' },
-    })
   })
 
   it.each([

@@ -1,15 +1,18 @@
 // Fleet ESLint flat config — UI (React / CRA / Next-style TypeScript) flavor.
 // ESLint 9 + typescript-eslint 8 + eslint-plugin-react. Translated from the
 // fleet's .eslintrc.json (food-ui / pick-a-time-ui) preserving original intent.
+// Stay on ESLint 9 until eslint-plugin-react supports ESLint 10
+// (jsx-eslint/eslint-plugin-react#3977).
 import js from '@eslint/js'
 import prettier from 'eslint-config-prettier'
 import jest from 'eslint-plugin-jest'
 import react from 'eslint-plugin-react'
+import { defineConfig } from 'eslint/config'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
-export default tseslint.config(
-  // CRITICAL: ESLint 9 flat config does NOT implicitly skip dot-directories.
+export default defineConfig(
+  // CRITICAL: ESLint flat config does NOT implicitly skip dot-directories.
   // `.next/` and `.swc/` build caches exist locally after a build/dev run and
   // MUST stay ignored, or `eslint .` floods with thousands of errors.
   {
@@ -34,7 +37,7 @@ export default tseslint.config(
 
   // Base recommended sets.
   js.configs.recommended,
-  ...tseslint.configs.recommended,
+  tseslint.configs.recommended,
   react.configs.flat.recommended,
 
   // Language options + fleet rule intent (from food-ui / pick-a-time-ui).
@@ -72,7 +75,7 @@ export default tseslint.config(
 
   // Node scripts / config files may use CommonJS require().
   {
-    files: ['scripts/**/*.{js,mjs,cjs,ts}', '*.config.{js,mjs,cjs,ts}', 'next.config.*'],
+    files: ['scripts/**/*.{js,mjs,cjs,ts,mts}', '*.config.{js,mjs,cjs,ts}', 'next.config.*'],
     languageOptions: { globals: { ...globals.node } },
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
@@ -87,7 +90,7 @@ export default tseslint.config(
       '**/__mocks__/**/*.{ts,tsx}',
     ],
     ...jest.configs['flat/recommended'],
-    settings: { jest: { version: 29 } },
+    settings: { jest: { version: 30 } },
     rules: {
       ...jest.configs['flat/recommended'].rules,
       'jest/no-mocks-import': 'off',

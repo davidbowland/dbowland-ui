@@ -1,5 +1,91 @@
 import React from 'react'
 
+type FormSubmitValidator = (value: string, el: HTMLInputElement) => string
+
+export interface FormSubmitLibrary {
+  addValidation: (selector: string | Element, callback: FormSubmitValidator) => FormSubmitLibrary
+  getErrorMessage: (el: Element) => string | undefined
+  validation: {
+    formatDate: (value: string, format: string) => string
+    isDate: (value: string, format: string) => boolean
+  }
+}
+
+export const addFormSubmitValidations = (formSubmit: FormSubmitLibrary): void => {
+  formSubmit
+    .addValidation(document.getElementById('lessthan50')!, (value: string): string => {
+      // Number less than 50
+      const num = parseInt(value)
+      if (isNaN(num)) {
+        // Invalid number
+        return 'Invalid number'
+      } else if (num === 50) {
+        return '50 is not less than 50' // As many messages as are necessary
+      } else if (num >= 50) {
+        return 'Number must be less than 50'
+      }
+      return '' // Validated!
+      // formSubmit functions return the formSubmit object (when practical) for chaining
+    })
+    .addValidation(document.getElementById('doubled')!, (value: string): string => {
+      // Double less-than-50 input
+      const num = parseInt(value)
+      const el50 = document.getElementById('lessthan50') as HTMLInputElement
+      const num50 = parseInt(el50.value)
+      if (isNaN(num)) {
+        return 'Invalid number'
+      } else if (formSubmit.getErrorMessage(el50) || isNaN(num50)) {
+        return 'Less than 50 field is invalid'
+      } else if (num50 * 2 !== num) {
+        return 'Value ' + num + ' does not match expected value ' + num50 * 2
+      }
+      return ''
+    })
+    .addValidation(document.getElementById('date-weird')!, (value: string, el: HTMLInputElement): string => {
+      // Weird date format
+      // If the date is in our expected format, leave it alone
+      if (!formSubmit.validation.isDate(value, 'd, m yyyy')) {
+        // Date was not in a valid format. Try to put it in a valid format.
+        const formattedStr = formSubmit.validation.formatDate(value, 'd, m yyyy')
+        if (formSubmit.validation.isDate(formattedStr, 'd, m yyyy')) {
+          // Formatted string is valid
+          el.value = formattedStr
+        } else {
+          return 'Please enter a date in the bizarre format "D, M YYYY"'
+        }
+      }
+      return ''
+    })
+    .addValidation('input[data-form-submit-group="alpha-input"]', (): string => {
+      // Alphabetical inputs
+      const alphaLeft = (document.getElementById('alpha-left') as HTMLInputElement).value
+      const alphaRight = (document.getElementById('alpha-right') as HTMLInputElement).value
+      if (!alphaLeft.length || !alphaRight.length) {
+        return 'Please enter a word in both boxes.'
+      } else if (alphaLeft.toLowerCase() >= alphaRight.toLowerCase()) {
+        // Injection protection is always enabled
+        return '"' + alphaLeft + '" does not come before "' + alphaRight + '" alphabetically.'
+      }
+      return ''
+    })
+    .addValidation('input[data-form-submit-group="checkbox-options"]', (): string => {
+      // Checkbox options
+      const checked = document.querySelectorAll('input[data-form-submit-group="checkbox-options"]:checked').length
+      const difference = Math.abs(3 - checked)
+      if (difference) {
+        return (
+          'Please ' +
+          (checked < 3 ? 'check' : 'uncheck') +
+          ' ' +
+          difference.toString() +
+          ' more ' +
+          (difference === 1 ? 'option' : 'options')
+        )
+      }
+      return ''
+    })
+}
+
 const FormSubmitExample = (): JSX.Element => {
   return (
     <>
@@ -419,71 +505,6 @@ const FormSubmitExample = (): JSX.Element => {
           <input name="form-number" type="hidden" value="8" />
         </fieldset>
       </form>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `'use strict';
-// Note this code could be executed in the header using an on load function such as DOMContentLoaded or the event provided by jQuery.
-formSubmit.addValidation(document.getElementById('lessthan50'), function(value, el) { // Number less than 50
-  var num = parseInt(value);
-  if (isNaN(num)) { // Invalid number
-    return 'Invalid number';
-  } else if (num == 50) {
-    return '50 is not less than 50'; // As many messages as are necessary
-  } else if (num >= 50) {
-    return 'Number must be less than 50';
-  }
-  return ''; // Validated!
-// formSubmit functions return the formSubmit object (when practical) for chaining
-}).addValidation(document.getElementById('doubled'), function(value, el) { // Double less-than-50 input
-  var num = parseInt(value),
-      el50 = document.getElementById('lessthan50'),
-      num50 = parseInt(el50.value);
-  if (isNaN(num)) {
-    return 'Invalid number';
-  } else if (formSubmit.getErrorMessage(el50) || isNaN(num50)) {
-    return 'Less than 50 field is invalid';
-  } else if (num50 * 2 != num) {
-    return 'Value ' + num + ' does not match expected value ' + (num50 * 2);
-  }
-  return '';
-//
-}).addValidation(document.getElementById('date-weird'), function(value, el) { // Weird date format
-  var formattedStr;
-  // If the date is in out expected format, leave it alone
-  if (!formSubmit.validation.isDate(value, 'd, m yyyy')) {
-    // Date was not in a valid format. Try to put it in a valid format.
-    formattedStr = formSubmit.validation.formatDate(value, 'd, m yyyy');
-    if (formSubmit.validation.isDate(formattedStr, 'd, m yyyy')) {
-      // Formatted string is valid
-      el.value = formattedStr;
-    } else {
-      return 'Please enter a date in the bizarre format "D, M YYYY"';
-    }
-  }
-  return '';
-}).addValidation('input[data-form-submit-group="alpha-input"]', function(value, el) { // Alphabetical inputs
-  var alphaLeft = document.getElementById('alpha-left').value,
-      alphaRight = document.getElementById('alpha-right').value;
-  if (!alphaLeft.length || !alphaRight.length) {
-    return 'Please enter a word in both boxes.';
-  } else if (alphaLeft.toLowerCase() >= alphaRight.toLowerCase()) {
-    // Injection protection is always enabled
-    return '"' + alphaLeft + '" does not come before "' + alphaRight + '" alphabetically.';
-  }
-  return '';
-}).addValidation('input[data-form-submit-group="checkbox-options"]', function(value, el) { // Checkbox options
-  var checked = document.querySelectorAll('input[data-form-submit-group="checkbox-options"]:checked').length,
-      difference = Math.abs(3 - checked);
-  if (difference) {
-    return 'Please ' + (checked < 3 ? 'check' : 'uncheck') + ' ' +
-            difference.toString() + ' more ' +
-            (difference == 1 ? 'option' : 'options');
-  }
-  return '';
-
-});`,
-        }}
-      ></script>
       <form action="/form-submit/" method="POST">
         <fieldset>
           <legend>Form 9 - All optional</legend>

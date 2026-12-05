@@ -4,6 +4,9 @@ import withExportImages from 'next-export-optimize-images'
 
 /** @type {import('next').NextConfig} */
 const nextConfig = withExportImages({
+  // Don't have `next dev`/`next build` write an AGENTS.md into the repo.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   output: 'export',
   trailingSlash: true,
   pageExtensions: ['tsx', 'ts'],

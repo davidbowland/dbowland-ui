@@ -3,7 +3,7 @@
  * https://jestjs.io/docs/en/configuration.html
  */
 import type { Config } from 'jest'
-import nextJest from 'next/jest'
+import nextJest from 'next/jest.js'
 
 const createJestConfig = nextJest({ dir: './' })
 
@@ -133,7 +133,7 @@ const config: Config = {
   setupFiles: ['<rootDir>/jest.setup-test-env.js'],
 
   // A list of paths to modules that run some code to configure or set up the testing framework before each test
-  // setupFilesAfterFramework: [],
+  // setupFilesAfterEnv: [],
 
   // The number of seconds after which a test is considered as slow and reported as such in the results
   // slowTestThreshold: 5,
@@ -165,7 +165,7 @@ const config: Config = {
   // testResultsProcessor: undefined,
 
   // This option allows use of a custom test runner
-  // testRunner: "jest-runner",
+  // testRunner: "jest-circus/runner",
 
   // A map from regular expressions to paths to transformers
   // transform: handled by next/jest's createJestConfig
